@@ -11,35 +11,35 @@ import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 
-data class notes (val id: Int, val time: String, var title: String, var note: String)
+data class notes (val time: String, var title: String, var note: String)
 
 class db(context: Context, val pref: SharedPreferences): SQLiteOpenHelper(context, "routines.db", null, 1) {
     override fun onCreate(db: SQLiteDatabase?) {
-        db?.execSQL("CREATE TABLE routine (id INTEGER PRIMARY KEY, time TEXT, note_complete TEXT, iv TEXT)")
+        db?.execSQL("CREATE TABLE routine (time TEXT PRIMARY KEY, note_complete TEXT, iv TEXT)")
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {}
 
 
 
-    fun add (id: Int, time: String, json: String, iv: String) {
+    fun add (time: String, json: String, iv: String) {
         val db = this.writableDatabase
 
-        db.execSQL("INSERT INTO routine (id, time, note_complete, iv) VALUES (?, ?, ?, ?)", arrayOf(id, time, json, iv))
+        db.execSQL("INSERT INTO routine (time, note_complete, iv) VALUES (?, ?, ?)", arrayOf(time, json, iv))
 
     }
 
-    fun edit (id: Int, json: String, iv: String) {
+    fun edit (time: String, json: String, iv: String) {
         val db = this.writableDatabase
 
-        db.execSQL("UPDATE routine SET note_complete = ?, iv = ? WHERE id = ? ", arrayOf(json, iv, id))
+        db.execSQL("UPDATE routine SET note_complete = ?, iv = ? WHERE time = ? ", arrayOf(json, iv, time))
 
     }
 
     fun delete (note_data: notes) {
         val db = this.writableDatabase
 
-        db.execSQL("DELETE FROM routine WHERE id = ?", arrayOf(note_data.id))
+        db.execSQL("DELETE FROM routine WHERE time = ?", arrayOf(note_data.time))
         notes_list = notes_list.minus(note_data)
 
     }
@@ -52,12 +52,12 @@ class db(context: Context, val pref: SharedPreferences): SQLiteOpenHelper(contex
             val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
 
             val c = Cipher.getInstance("AES/GCM/NoPadding").apply {
-                init(Cipher.DECRYPT_MODE, ks.getKey(pref.getString("key_u", ""), null), GCMParameterSpec(128, Base64.getDecoder().decode(query.getString(3))))
+                init(Cipher.DECRYPT_MODE, ks.getKey(pref.getString("key_u", ""), null), GCMParameterSpec(128, Base64.getDecoder().decode(query.getString(2))))
             }
 
-            val json = JSONObject(String(c.doFinal(Base64.getDecoder().decode(query.getString(2)))))
+            val json = JSONObject(String(c.doFinal(Base64.getDecoder().decode(query.getString(1)))))
 
-            notes_list = notes_list.plus(notes(query.getInt(0), query.getString(1), json.getString("title"), json.getString("note")))
+            notes_list = notes_list.plus(notes(query.getString(0), json.getString("title"), json.getString("note")))
         }
 
         if (query.moveToFirst()) {

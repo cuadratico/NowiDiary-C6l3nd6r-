@@ -91,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         val search = findViewById<SearchView>(R.id.search)
         val recy = findViewById<RecyclerView>(R.id.recy)
         val add_routine = findViewById<ShapeableImageView>(R.id.add)
+        val complete = findViewById<ShapeableImageView>(R.id.complete)
 
         mk = MasterKey.Builder(this)
             .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
@@ -98,6 +99,9 @@ class MainActivity : AppCompatActivity() {
         pref = EncryptedSharedPreferences.create(this, "ap", mk, EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV, EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM)
 
         all_empty.visibility = View.INVISIBLE
+        complete.visibility = View.INVISIBLE
+        search.visibility = View.INVISIBLE
+
         val db = db(this, pref)
 
         fun relative_see () {
@@ -130,15 +134,48 @@ class MainActivity : AppCompatActivity() {
 
         })
 
-        fun dialog_edit_add (): Pair<Dialog, View> {
+        fun dialog_edit_add (visible: Int, title_info: String = "", note_info: String = "", click: (TextInputEditText, TextInputEditText, Dialog) -> Unit) {
             val dialog = Dialog(this)
             val view = LayoutInflater.from(this).inflate(R.layout.add_edit_notes, null)
+
+            val date = view.findViewById<TextView>(R.id.date)
+            val input_title = view.findViewById<TextInputEditText>(R.id.input_title)
+            val count = view.findViewById<TextView>(R.id.count)
+            val input_note = view.findViewById<TextInputEditText>(R.id.input_note)
+
+            val add_note = view.findViewById<ShapeableImageView>(R.id.multi_bot)
+            val read = view.findViewById<ShapeableImageView>(R.id.read)
+            read.visibility = visible
+
+            date.text = LocalDate.now().toString()
+            input_title.setText(title_info)
+            input_note.setText(note_info)
+
+            input_title.addTextChangedListener {
+                count.text = "${it.toString().length}/20"
+            }
+
+            read.setOnClickListener {
+                val read_dialog = Dialog(this@MainActivity)
+                val read_view = LayoutInflater.from(this).inflate(R.layout.read, null)
+
+                val note_all = read_view.findViewById<TextView>(R.id.note)
+
+                note_all.text = input_note.text.toString()
+
+                read_dialog.setContentView(read_view)
+                read_dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                read_dialog.show()
+            }
+
+            add_note.setOnClickListener {
+                click(input_title, input_note, dialog)
+            }
 
             dialog.setContentView(view)
             dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             dialog.show()
 
-            return Pair(dialog, view)
         }
 
 
@@ -166,48 +203,36 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        fun see_add_but () {
+            if (!notes_list.none { it.time == LocalDate.now().toString() } ) {
+                add_routine.visibility = View.INVISIBLE
+                complete.visibility = View.VISIBLE
+            } else {
+                add_routine.visibility = View.VISIBLE
+                complete.visibility = View.INVISIBLE
+            }
+        }
+
         adapter = recy_adapter(notes_list,
             { note_date ->
 
-                val (dialog, view) = dialog_edit_add()
+                dialog_edit_add(View.VISIBLE, note_date.title, note_date.note) { note, title, dialog ->
 
-                val date = view.findViewById<TextView>(R.id.date)
-                val input_title = view.findViewById<TextInputEditText>(R.id.input_title)
-                val count = view.findViewById<TextView>(R.id.count)
-                val input_note  = view.findViewById<TextInputEditText>(R.id.input_note)
-
-                val edit_note = view.findViewById<ShapeableImageView>(R.id.multi_bot)
-                val read = view.findViewById<ShapeableImageView>(R.id.read)
-
-                fun leng () {
-                    count.text = "${input_title.editableText.toString().trim().length}/20"
-                }
-                leng()
-
-                date.text = note_date.time
-                input_title.setText(note_date.title)
-                input_note.setText(note_date.note)
-
-                input_title.addTextChangedListener { it ->
-                    leng()
-                }
-
-                edit_note.setOnClickListener {
-                    if (input_note.text!!.isNotEmpty() && input_title.text!!.isNotEmpty()) {
+                    if (note.text!!.isNotEmpty() && title.text!!.isNotEmpty()) {
 
                         lifecycleScope.launch (Dispatchers.IO){
-                            val (json, iv) = encrypt_info(input_title.text.toString(), input_note.text.toString())
+                            val (json, iv) = encrypt_info(title.text.toString(), note.text.toString())
                             if (json != null && iv != null) {
 
-                                db.edit(note_date.id, json, iv)
+                                db.edit(note_date.time, json, iv)
 
-                                notes_list = notes_list.map { if (it.id == note_date.id) { it.copy(title = input_title.text.toString(), note = input_note.text.toString()) } else { it } }
+                                notes_list = notes_list.map { if (it.time == note_date.time) { it.copy(title = title.text.toString(), note = note.text.toString()) } else { it } }
 
                             }
 
                             withContext(Dispatchers.Main) {
-                                adapter.update(notes_list)
                                 dialog.dismiss()
+                                adapter.update(notes_list)
                             }
                             cancel()
                         }
@@ -215,19 +240,6 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         Toast.makeText(this@MainActivity, "There are empty fields", Toast.LENGTH_SHORT).show()
                     }
-                }
-
-                read.setOnClickListener {
-                    val read_dialog = Dialog(this@MainActivity)
-                    val read_view = LayoutInflater.from(this).inflate(R.layout.read, null)
-
-                    val note_all = read_view.findViewById<TextView>(R.id.note)
-
-                    note_all.text = note_date.note
-
-                    read_dialog.setContentView(read_view)
-                    read_dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-                    read_dialog.show()
                 }
 
 
@@ -238,6 +250,7 @@ class MainActivity : AppCompatActivity() {
 
                     setPositiveButton("I'm sure") {_, _ ->
                         db.delete(note_data)
+                        see_add_but()
                         adapter.update(notes_list)
                         if (notes_list.isEmpty()) {
                             search.visibility = View.INVISIBLE
@@ -280,6 +293,7 @@ class MainActivity : AppCompatActivity() {
                 try {
                     if (db.select()) {
                         withContext(Dispatchers.Main) {
+                           see_add_but()
                             adapter.update(notes_list)
 
                         }
@@ -413,43 +427,28 @@ class MainActivity : AppCompatActivity() {
 
 
         add_routine.setOnClickListener {
-            val (dialog, view) = dialog_edit_add()
-
-            val date = view.findViewById<TextView>(R.id.date)
-            val input_title = view.findViewById<TextInputEditText>(R.id.input_title)
-            val count = view.findViewById<TextView>(R.id.count)
-            val input_note  = view.findViewById<TextInputEditText>(R.id.input_note)
-
-            val add_note = view.findViewById<ShapeableImageView>(R.id.multi_bot)
-            val read = view.findViewById<ShapeableImageView>(R.id.read)
-            read.visibility = View.INVISIBLE
-
-            date.text = LocalDate.now().toString()
-
-            input_title.addTextChangedListener {
-                count.text = "${it.toString().length}/20"
-            }
-
-            add_note.setOnClickListener {
-                if (input_title.text!!.isNotEmpty() && input_note.text!!.isNotEmpty()) {
+            dialog_edit_add(View.INVISIBLE) {title, note, dialog ->
+                if (title.text!!.isNotEmpty() && note.text!!.isNotEmpty()) {
 
                     load = load(this, "Adding the note")
 
-                    lifecycleScope.launch (Dispatchers.IO){
-                        val (json, iv) = encrypt_info(input_title.text.toString(), input_note.text.toString())
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        val (json, iv) = encrypt_info(title.text.toString(), note.text.toString())
+                        val date = LocalDate.now().toString()
 
                         if (json != null && iv != null) {
-                            val id = if (notes_list.isEmpty()) { 0 } else { notes_list[notes_list.size - 1].id + 1 }
 
-                            db.add(id, date.text.toString(), json, iv)
+                            db.add(date, json, iv)
 
-                            notes_list = notes_list.plus(notes(id, date.text.toString(), input_title.text.toString(), input_note.text.toString()))
+                            notes_list = notes_list.plus(notes(date, title.text.toString(), note.text.toString()))
                         }
 
                         withContext(Dispatchers.Main) {
                             load.dismiss()
                             dialog.dismiss()
                             relative_see()
+                            add_routine.visibility = View.INVISIBLE
+                            complete.visibility = View.VISIBLE
                             adapter.update(notes_list)
                         }
                         cancel()
@@ -458,6 +457,7 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     Toast.makeText(this@MainActivity, "There are empty fields", Toast.LENGTH_SHORT).show()
                 }
+
             }
         }
 
@@ -471,5 +471,6 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         pref.edit().putString("key_u", "").commit()
+        notes_list = listOf()
     }
 }

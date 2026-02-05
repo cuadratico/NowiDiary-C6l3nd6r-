@@ -52,7 +52,7 @@ class recy_diff (val old_list: List<notes>, val new_list: List<notes>): DiffUtil
     override fun getNewListSize(): Int = new_list.size
 
     override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
-        return old_list[oldItemPosition].id == new_list[newItemPosition].id
+        return old_list[oldItemPosition].time == new_list[newItemPosition].time
     }
 
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
