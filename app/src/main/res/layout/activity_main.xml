@@ -10,9 +10,6 @@
     >
 
 
-
-
-
     <SearchView
         android:id="@+id/search"
         android:layout_width="wrap_content"
@@ -26,11 +23,10 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recy"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/add"
-        app:layout_constraintTop_toBottomOf="@id/search"
-        android:layout_marginBottom="10dp"
-        android:layout_marginTop="5dp"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingTop="50dp"
+        android:paddingBottom="70dp"
         />
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -66,16 +62,33 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/add_notes"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         android:layout_marginBottom="10dp"
-        />
+        android:background="@drawable/corner_25"
+        >
+
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/add_diary"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="10dp"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/complete"
@@ -85,7 +98,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         android:layout_marginBottom="10dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginEnd="10dp"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

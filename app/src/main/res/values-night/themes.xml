@@ -1,7 +1,8 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
     <style name="Base.Theme.Routine" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
-        <item name="colorPrimary">@color/red</item>
+        <item name="colorPrimary">@color/n_blue</item>
+        <item name="colorSecondary">@color/n_blue</item>
     </style>
 </resources>

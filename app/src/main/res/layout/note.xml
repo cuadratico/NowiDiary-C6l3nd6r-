@@ -8,39 +8,27 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/all"
         android:layout_width="300dp"
-        android:layout_height="100dp"
-        android:background="@drawable/border_note"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/corner_25"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="10dp"
+        android:layout_marginStart="20dp"
         >
 
         <TextView
             android:id="@+id/title"
             android:layout_width="230dp"
-            android:layout_height="55dp"
+            android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
             android:fontFamily="monospace"
             android:gravity="center"
             android:textSize="19dp"
-            />
-
-        <TextView
-            android:id="@+id/read_b"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Read..."
-            android:fontFamily="monospace"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/title"
-            android:textColor="@color/red"
-            android:textSize="17dp"
             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -55,19 +43,58 @@
         android:layout_marginTop="20dp"
         android:textSize="17dp"
         android:fontFamily="monospace"
-        android:textColor="@color/red"
+        android:textColor="@color/n_blue"
         android:text="12/05/2020"
         />
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/delete"
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/delete"
         app:layout_constraintTop_toTopOf="@id/all"
-        app:layout_constraintBottom_toBottomOf="@id/all"
         app:layout_constraintStart_toEndOf="@id/all"
-        android:layout_marginStart="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@drawable/corner_25"
+        >
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/delete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/delete"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="10dp"
         />
+
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/edit_dairy"
+            app:layout_constraintTop_toBottomOf="@id/delete"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="10dp"
+            />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/read"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/read_all"
+            app:layout_constraintTop_toBottomOf="@id/edit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="10dp"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

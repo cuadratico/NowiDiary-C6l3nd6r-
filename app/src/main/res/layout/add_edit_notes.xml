@@ -4,8 +4,6 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- revisar la idea de que el fondo se vea transparente -->
-
     <TextView
         android:id="@+id/date"
         android:layout_width="wrap_content"
@@ -16,7 +14,7 @@
         android:layout_marginBottom="20dp"
         android:textSize="17dp"
         android:fontFamily="monospace"
-        android:textColor="@color/red"
+        android:textColor="@color/n_blue"
         android:text="12/05/2020"
         />
 
@@ -28,7 +26,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:background="@drawable/border_elements"
+        android:background="@drawable/corner_25"
         android:maxHeight="550dp"
         >
 
@@ -41,7 +39,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginTop="10dp"
-            app:hintTextColor="@color/red"
+            app:hintTextColor="@color/n_blue"
             app:boxStrokeColor="@color/stroke_color_dialog"
             >
 
@@ -56,9 +54,8 @@
                 android:maxLines="2"
                 android:maxLength="20"
                 />
-
-
         </com.google.android.material.textfield.TextInputLayout>
+
         <TextView
             android:id="@+id/count"
             android:layout_width="wrap_content"
@@ -80,7 +77,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginTop="20dp"
             android:layout_marginBottom="10dp"
-            app:hintTextColor="@color/red"
+            app:hintTextColor="@color/n_blue"
             app:boxStrokeColor="@color/stroke_color_dialog"
             android:maxHeight="400dp"
             >
@@ -101,25 +98,46 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/multi_bot"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@id/all_memory"
-        app:layout_constraintStart_toStartOf="@id/all_memory"
         app:layout_constraintTop_toBottomOf="@id/all_memory"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="20dp"
-        android:src="@drawable/save"
-        />
+        android:background="@drawable/corner_25"
+        >
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/read"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@id/all_memory"
-        app:layout_constraintTop_toBottomOf="@id/all_memory"
-        android:layout_marginTop="20dp"
-        android:src="@drawable/read_all"
-        />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/read"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/multi_bot"
+            app:layout_constraintStart_toStartOf="parent"
+            android:src="@drawable/read_all"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="10dp"
+            />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/multi_bot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/read"
+            android:src="@drawable/save"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="20dp"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -6,20 +6,28 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/diary_round"
-        android:label="Diary"
-        android:roundIcon="@mipmap/diary_round"
+        android:icon="@mipmap/calendar_icon_round"
+        android:label="C6l3nd6r"
+        android:roundIcon="@mipmap/calendar_icon_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Routine">
+
         <activity
             android:name=".MainActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HoneyPotActivity"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
     </application>
 
 </manifest>

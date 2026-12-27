@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.routine"
-        minSdk = 26
+        minSdk = 29
         targetSdk = 36
         versionCode = 2
         versionName = "0.0.2"
@@ -34,6 +34,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.security.crypto)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.core.ktx)
